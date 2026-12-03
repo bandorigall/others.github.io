@@ -55,7 +55,6 @@ button:disabled { opacity:.5; cursor:default; }
 </div>
 <script>
 const DEFAULT_ID = '_5StogMICsQ';
-const DICT = [];  // [받아쓰기 오인식, 바른 표기] — 고유명사 보정용
 const $ = (id) => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
 
@@ -97,7 +96,7 @@ function showLine(ja, ko) {
 function send(audio) {
   if (busy) { queued = audio; return; }  // 밀리면 최신 것만 남김
   busy = true;
-  worker.postMessage({ type: 'chunk', id: nextId++, audio, dict: DICT }, [audio.buffer]);
+  worker.postMessage({ type: 'chunk', id: nextId++, audio }, [audio.buffer]);
 }
 
 function rms(a, from, to) {
